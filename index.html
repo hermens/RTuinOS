@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MindSpring Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div>
+          <p class="eyebrow">Inspired by XMind</p>
+          <h1>MindSpring Studio</h1>
+          <p class="intro">
+            A lightweight brainstorming workspace for building structured mind maps, organizing ideas,
+            and exporting plans in a reusable format.
+          </p>
+        </div>
+
+        <section class="panel">
+          <h2>Map actions</h2>
+          <div class="button-stack">
+            <button id="add-child-btn" class="primary">Add child topic</button>
+            <button id="add-sibling-btn">Add sibling topic</button>
+            <button id="delete-btn">Delete selected topic</button>
+            <button id="center-btn">Center map</button>
+            <button id="export-btn">Export JSON</button>
+            <label class="import-label">
+              Import JSON
+              <input id="import-input" type="file" accept="application/json" />
+            </label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Selected topic</h2>
+          <label>
+            Title
+            <input id="title-input" type="text" placeholder="Topic title" />
+          </label>
+          <label>
+            Notes
+            <textarea id="notes-input" rows="4" placeholder="Supporting details or action items"></textarea>
+          </label>
+          <label>
+            Color accent
+            <input id="color-input" type="color" value="#7c3aed" />
+          </label>
+        </section>
+
+        <section class="panel">
+          <h2>Keyboard shortcuts</h2>
+          <ul class="shortcut-list">
+            <li><kbd>Tab</kbd> Add child topic</li>
+            <li><kbd>Enter</kbd> Add sibling topic</li>
+            <li><kbd>Delete</kbd> Remove selected topic</li>
+            <li><kbd>← ↑ ↓ →</kbd> Move selection</li>
+          </ul>
+        </section>
+      </aside>
+
+      <main class="workspace-wrapper">
+        <header class="workspace-header">
+          <div>
+            <p class="eyebrow">Brainstorming canvas</p>
+            <h2 id="map-title">Product launch plan</h2>
+          </div>
+          <label class="map-name-field">
+            Map title
+            <input id="map-title-input" type="text" value="Product launch plan" />
+          </label>
+        </header>
+
+        <section class="workspace" id="workspace">
+          <svg id="connections" aria-hidden="true"></svg>
+          <div id="canvas" class="canvas"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="node-template">
+      <article class="topic-node" tabindex="0">
+        <span class="topic-branch"></span>
+        <div class="topic-content">
+          <h3></h3>
+          <p></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
